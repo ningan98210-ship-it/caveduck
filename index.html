@@ -3,7 +3,7 @@
 <title>寧安｜放映室</title><meta name="description" content="寧安的 MV 與 PV"><meta name="theme-color" content="#0b1230">
 <meta property="og:title" content="寧安｜放映室"><meta property="og:image" content="https://ningan98210-ship-it.github.io/caveduck/poster-half.webp"><link rel="icon" href="record2.webp">
 <style>
-@font-face{font-family:NA;src:url(ui.woff2) format("woff2");font-display:swap}
+@font-face{font-family:NA;src:url(ui2.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box;margin:0}html,body{height:100%}
 body{overflow:hidden;background:#0b1230;color:#fff;font:600 16px/1.5 NA,"Noto Serif TC","Songti TC","PMingLiU",serif;-webkit-tap-highlight-color:#0000}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -28,7 +28,7 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cove
 .er{position:absolute;inset:auto 0 0;padding:12px;background:#000c;text-align:center;font-size:15px}
 .k{position:relative;display:flex;align-items:center;gap:14px;height:56px;padding:0 6px;text-shadow:0 1px 6px #000}
 .k button{flex:none;width:44px;height:44px;display:grid;place-items:center}.k svg{width:24px;height:24px;fill:currentColor;filter:drop-shadow(0 1px 3px #000a)}
-.k span{flex:none;font-size:15px;font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
+.k em{flex:none;font-style:normal;font-size:15px;color:var(--a);font-variant-numeric:tabular-nums}.k span{flex:none;font-size:15px;font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
 input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;background:none;cursor:pointer}
 input::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--a) var(--q,0%),#ffffff59 0)}
 input::-moz-range-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--a) var(--q,0%),#ffffff59 0)}
@@ -45,9 +45,9 @@ nav img{display:block;width:100%;height:100%}nav button:hover{transform:scale(.9
 .s,.s.l{top:auto;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 150px);transform:translateX(-50%);display:flex;flex-direction:column}
 .d,.s.l .d{position:relative;left:auto;right:auto;top:auto;width:78%;margin:0 0 -40%;align-self:flex-end}.s.l .d{align-self:flex-start}
 .f{z-index:2}.t,.t.one{bottom:calc(100% + 10px);height:clamp(58px,12svh,104px)}.t.one{height:clamp(44px,8svh,70px)}
-.k{flex-wrap:wrap;height:auto;gap:4px 10px;padding-top:4px}.k input{order:-1;flex:1 0 100%;height:32px}.k span{margin-right:auto;text-align:left}
+.k{flex-wrap:wrap;height:auto;gap:4px 10px;padding-top:4px}.k input{order:-1;flex:1 0 100%;height:32px}.k span{min-width:0;text-align:left}.k em{margin-right:auto;padding-left:6px}.k em[hidden]{display:block;visibility:hidden}
 .h{right:14px;font-size:15px;top:max(6px,env(safe-area-inset-top))}.c{right:auto;left:14px;font-size:15px;top:max(6px,env(safe-area-inset-top))}nav{gap:20px}}
-@media(max-height:520px) and (min-aspect-ratio:1/1){.p{--w:min(58vw,calc((100svh - 124px)*1.7778))}.s,.s.l{top:66px;bottom:auto;display:block;transform:translateX(-56%)}.c{left:auto;right:150px}.t,.t.one{height:44px;bottom:calc(100% + 6px)}nav{left:auto;right:12px;bottom:12px;flex-direction:column;gap:6px}nav button{width:52px}.d,.s.l .d{position:absolute;width:62%;margin-top:-31%;top:50%}.d{right:-20%}.s.l .d{left:-20%}.k{flex-wrap:nowrap;height:46px}.k input{order:0;flex:1}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.p{--w:min(58vw,calc((100svh - 124px)*1.7778))}.s,.s.l{top:66px;bottom:auto;display:block;transform:translateX(-56%)}.c{left:auto;right:150px}.t,.t.one{height:44px;bottom:calc(100% + 6px)}nav{left:auto;right:12px;bottom:12px;flex-direction:column;gap:6px}nav button{width:52px}.d,.s.l .d{position:absolute;width:62%;margin-top:-31%;top:50%}.d{right:-20%}.s.l .d{left:-20%}.k{flex-wrap:nowrap;height:46px}.k input{order:0;flex:1}.k em{margin:0;padding:0}.k em[hidden]{display:none}}
 @media(prefers-reduced-motion:reduce){#track,nav button{transition:none}.d img{animation:none}}
 </style></head><body>
 <a class="h" href="https://caveduck.io/zh-hant/user/NINGAN">回到寧安的主頁</a>
@@ -64,14 +64,20 @@ const W=[
 const I={play:'M6 4l14 8-14 8z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',snd:'M3 9v6h4l5 4V5L7 9zM15 8.5a5 5 0 010 7v-2a3 3 0 000-3zM15 4a8.5 8.5 0 010 16v-2a6.5 6.5 0 000-12z',mute:'M3 9v6h4l5 4V5L7 9zM15 9.4L16.4 8l2.1 2.1L20.6 8 22 9.4 19.9 11.5 22 13.6 20.6 15l-2.1-2.1L16.4 15 15 13.6l2.1-2.1z',full:'M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z'};
 const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`,tm=s=>isFinite(s)?(s/60|0)+':'+String(s%60|0).padStart(2,'0'):'0:00';
 const T=document.getElementById('track'),N=document.querySelector('nav');let cur=0;
-T.innerHTML=W.map(w=>`<section class="p" style="${w.css}" aria-label="${w.name}"><img class="bg" src="${w.bg}" alt=""><canvas></canvas>${w.chat?`<a class="c" href="${w.chat}">去找${w.id=='half'?'他們':'他'}聊天</a>`:''}<div class="s${w.left?' l':''}"><img class="t${w.one?' one':''}" src="${w.title}" alt="${w.name}"><button class="d" aria-label="播放或暫停"><img src="${w.cd}" alt=""></button><div class="f"><video src="${w.video}" poster="${w.poster}" preload="metadata" playsinline></video><button class="go" aria-label="播放"></button><div class="er" hidden>影片讀取不到，請重新整理一次。</div></div><div class="k"><button class="pp" aria-label="播放">${ic('play')}</button><input type="range" min="0" max="1000" value="0" aria-label="播放進度"><span>0:00</span><button class="mu" aria-label="靜音">${ic('snd')}</button><button class="fu" aria-label="全螢幕">${ic('full')}</button></div></div></section>`).join('');
+T.innerHTML=W.map(w=>`<section class="p" style="${w.css}" aria-label="${w.name}"><img class="bg" src="${w.bg}" alt=""><canvas></canvas>${w.chat?`<a class="c" href="${w.chat}">去找${w.id=='half'?'他們':'他'}聊天</a>`:''}<div class="s${w.left?' l':''}"><img class="t${w.one?' one':''}" src="${w.title}" alt="${w.name}"><button class="d" aria-label="播放或暫停"><img src="${w.cd}" alt=""></button><div class="f"><video src="${w.video}" poster="${w.poster}" preload="metadata" playsinline></video><button class="go" aria-label="播放"></button><div class="er" hidden>影片讀取不到，請重新整理一次。</div></div><div class="k"><button class="pp" aria-label="播放">${ic('play')}</button><input type="range" min="0" max="1000" value="0" aria-label="播放進度"><span>0:00</span><em hidden></em><button class="mu" aria-label="靜音">${ic('snd')}</button><button class="fu" aria-label="全螢幕">${ic('full')}</button></div></div></section>`).join('');
 N.innerHTML=W.map((w,i)=>`<button data-i="${i}" aria-label="${w.name}"><img src="${w.cd}" alt=""></button>`).join('');
 const P=[...T.children];
-P.forEach(p=>{const q=s=>p.querySelector(s),v=q('video'),r=q('input'),s=q('.s'),t=q('.k span');let drag=0;
+/* 觀看次數：按下播放才算一次；同一台裝置 30 分鐘內重看同一支不重複計算 */
+const API='https://abacus.jasoncameron.dev/',NS='/ningan-caveduck/';
+const num=(i,n)=>{const e=P[i].querySelector('em');e.textContent='觀看 '+n.toLocaleString('en-US')+' 次';e.hidden=false};
+const ask=(how,i)=>fetch(API+how+NS+W[i].id).then(r=>r.ok?r.json():r.status==404?{value:0}:Promise.reject()).then(d=>num(i,d.value)).catch(()=>{});
+const view=i=>{const k='seen-'+W[i].id;try{if(Date.now()-(+localStorage.getItem(k)||0)<18e5)return;localStorage.setItem(k,Date.now())}catch(e){if(P[i].seen)return;P[i].seen=1}ask('hit',i)};
+W.forEach((w,i)=>ask('get',i));
+P.forEach((p,pi)=>{const q=s=>p.querySelector(s),v=q('video'),r=q('input'),s=q('.s'),t=q('.k span');let drag=0;
  const tog=()=>v.paused?v.play().catch(()=>{}):v.pause(),ui=()=>{const on=!v.paused;s.classList.toggle('on',on);if(on)s.classList.add('st');q('.pp').innerHTML=ic(on?'pause':'play');q('.pp').setAttribute('aria-label',on?'暫停':'播放')};
  const bar=x=>{r.style.setProperty('--q',x*100+'%');t.textContent=tm(x*v.duration)+' / '+tm(v.duration)};
  for(const e of['.go','.pp','.d','video'])q(e).onclick=tog;
- v.onplay=v.onpause=ui;v.onended=()=>{s.classList.remove('st');v.currentTime=0};v.onloadedmetadata=()=>bar(0);
+ v.onplay=()=>{ui();view(pi)};v.onpause=ui;v.onended=()=>{s.classList.remove('st');v.currentTime=0};v.onloadedmetadata=()=>bar(0);
  v.ontimeupdate=()=>{if(!drag&&v.duration){const x=v.currentTime/v.duration;r.value=x*1000;bar(x)}};v.onerror=()=>q('.er').hidden=false;
  r.oninput=()=>{drag=1;if(v.duration)bar(r.value/1000)};r.onchange=()=>{if(v.duration)v.currentTime=r.value/1000*v.duration;drag=0};
  q('.mu').onclick=()=>{v.muted=!v.muted;q('.mu').innerHTML=ic(v.muted?'mute':'snd');q('.mu').setAttribute('aria-label',v.muted?'開啟聲音':'靜音')};
